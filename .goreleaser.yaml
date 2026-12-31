@@ -1,3 +1,4 @@
+version: 2
 project_name: mini-shortener
 
 builds:
@@ -5,7 +6,7 @@ builds:
       env:
         - CGO_ENABLED=0
       ldflags:
-        - -w -s -X "github.com/soulteary/mini-shortener/internal/version/version.Version={{ .Tag }}"
+        - -w -s -X "github.com/soulteary/mini-shortener/internal/version.Version={{ .Tag }}"
     id: macos
     goos: [ darwin ]
     goarch: [ amd64, arm64 ]

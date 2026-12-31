@@ -127,7 +127,7 @@ func route(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func init() {
+func configure() {
 	flag.IntVar(&appPort, "port", appPort, "web port")
 	flag.Parse()
 
@@ -160,6 +160,7 @@ func init() {
 }
 
 func main() {
+	configure()
 	port := strconv.Itoa(appPort)
 	http.HandleFunc("/", route)
 
